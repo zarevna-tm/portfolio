@@ -61,9 +61,11 @@ export default function Gallery() {
             <p className="text-m">{item.text}</p>
             {item.refs && (
               <div className="refs">
-                {item.refs.map((ref, i) => (
-                  <Media key={i} item={ref} alt="" className={`refs__card refs__card--${i}`} />
-                ))}
+                <div className="refs__box">
+                  {item.refs.map((ref, i) => (
+                    <Media key={i} item={ref} alt="" className={`refs__card refs__card--${i}`} />
+                  ))}
+                </div>
               </div>
             )}
           </div>

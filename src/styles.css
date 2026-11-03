@@ -304,11 +304,19 @@ button {
   }
 }
 
+/* Высоту блока задаёт картинка справа: container-type: size исключает референсы из расчёта высоты,
+   они занимают остаток колонки под текстом. Без этого слайд с референсами выше остальных и лента превью сдвигается */
 .refs {
-  position: relative;
-  width: min(521px, 100%);
-  aspect-ratio: 521 / 337;
+  flex: 1;
+  min-height: 0;
   margin-top: 16px;
+  container-type: size;
+}
+
+.refs__box {
+  position: relative;
+  width: min(521px, 100cqw, 100cqh * 521 / 337);
+  aspect-ratio: 521 / 337;
 }
 
 .refs__card {
@@ -743,6 +751,15 @@ button {
   .viewer__info {
     padding-right: 0;
     gap: 16px;
+  }
+
+  .refs {
+    container-type: normal;
+    margin-top: 0;
+  }
+
+  .refs__box {
+    width: min(521px, 100%);
   }
 
   .viewer__head {
