@@ -9,8 +9,9 @@ const PALETTE = ['#8b7cf0', '#5b6ee8', '#c77dd9', '#7fb3e6', '#e89ac7', '#6a5acd
 
 const COVER_COLOR = '#454545';
 
-function placeholderWorks(titles) {
-  return titles.map((title, i) => ({ title, text: PLACEHOLDER_TEXT, color: PALETTE[i % PALETTE.length] }));
+// offset сдвигает палитру, чтобы заглушки после первой работы категории не повторяли её цвет
+function placeholderWorks(titles, offset = 0) {
+  return titles.map((title, i) => ({ title, text: PLACEHOLDER_TEXT, color: PALETTE[(i + offset) % PALETTE.length] }));
 }
 
 function numberedTitles(count = 8) {
@@ -24,9 +25,9 @@ export const hero = {
   photo: { color: '#9a9a9a' },
 };
 
-const cityWorks = placeholderWorks(['Курица', 'Скворец', 'Петух', 'Горлица', 'Птенцы', 'Гусь', 'Голубь']);
+const cityWorks = placeholderWorks(['Курица', 'Скворец', 'Петух', 'Горлица', 'Птенцы', 'Гусь', 'Голубь'], 1);
 
-const homeWorks = placeholderWorks(numberedTitles().slice(1));
+const homeWorks = placeholderWorks(numberedTitles().slice(1), 2);
 
 export const categories = [
   {
@@ -73,6 +74,8 @@ export const showcase = [
     title: 'Персональная выставка',
     text: '25-26 октября 2025 года я провела свою первую выставку! Это было словно в сказке! Она случилась золотой осенью в солнечном Ташкенте',
     photo: { color: '#8a8a8a' },
+    // Используется в дизайнах «Журнал» и «Галерея»
+    meta: { dates: '25–26 октября 2025', place: 'Ташкент', format: 'Первая персональная выставка' },
   },
   {
     title: 'Продуктовый дизайнер',

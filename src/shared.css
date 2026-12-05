@@ -1,0 +1,200 @@
+/* Общие компоненты дизайнов «Журнал» и «Галерея»: просмотр на весь экран, шторка «фото / картина», переключатель дизайнов.
+   Цвета просмотра задаются переменными --lb-bg и --lb-fg в корне дизайна. */
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--lb-bg, rgba(255, 255, 255, 0.97));
+  color: var(--lb-fg, #2d479b);
+  font-family: inherit;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox .arrow {
+  color: inherit;
+}
+
+.lightbox .arrow:disabled {
+  opacity: 0.25;
+}
+
+.lightbox .arrow:not(:disabled):hover {
+  background: transparent;
+  opacity: 0.6;
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  touch-action: pan-y;
+  animation: shared-fade 300ms ease-out;
+}
+
+.lightbox__media {
+  width: min(78vw, (100dvh - 140px) * 620 / 636);
+  aspect-ratio: 620 / 636;
+}
+
+.lightbox__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightbox__caption {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 18px;
+}
+
+.lightbox__num {
+  font-size: 13px;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-size: 40px;
+  line-height: 1;
+  color: inherit;
+}
+
+@keyframes shared-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.compare {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.compare .media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare__photo {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.compare__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+}
+
+.compare__handle::after {
+  content: '‹ ›';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 20px;
+  transform: translate(-50%, -50%);
+}
+
+.compare__label {
+  position: absolute;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+  font-size: 13px;
+}
+
+.compare__label--photo {
+  left: 14px;
+}
+
+.compare__label--art {
+  right: 14px;
+}
+
+.design-switch {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.88);
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+
+.design-switch button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+.design-switch button[aria-pressed='true'] {
+  background: #fff;
+  color: #141414;
+}
+
+@media (max-width: 760px) {
+  .lightbox[open] {
+    gap: 0;
+  }
+
+  .lightbox .lightbox__arrow {
+    display: none;
+  }
+
+  .lightbox__media {
+    width: calc(100vw - 32px);
+  }
+}

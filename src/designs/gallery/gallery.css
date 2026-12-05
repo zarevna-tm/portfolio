@@ -1,0 +1,559 @@
+/* Дизайн «Галерея»: белая стена, гротеск Onest и моноширинные подписи-этикетки как в музее */
+
+.gl {
+  --bg: #ffffff;
+  --fg: #151515;
+  --muted: #8b8b8b;
+  --line: #e7e7e7;
+  --accent: #2d479b;
+  --sans: 'Onest', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --gutter: clamp(16px, 4vw, 64px);
+  --lb-bg: rgba(255, 255, 255, 0.98);
+  --lb-fg: var(--fg);
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.gl a,
+.gl button {
+  transition: color 200ms ease, opacity 200ms ease;
+}
+
+.gl a:hover {
+  color: var(--accent);
+}
+
+.gl-wrap {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.gl-mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.gl-label {
+  color: var(--muted);
+}
+
+.gl-h2 {
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.gl [id] {
+  scroll-margin-top: 64px;
+}
+
+/* Header */
+
+.gl-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px var(--gutter);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.gl-top__name {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.gl-top__nav {
+  display: flex;
+  gap: 32px;
+}
+
+/* Hero: фото встроено в строку текста */
+
+.gl-hero {
+  padding-top: clamp(64px, 10vw, 160px);
+  padding-bottom: clamp(48px, 6vw, 96px);
+}
+
+.gl-hero__statement {
+  max-width: 22em;
+  margin-top: 24px;
+  font-weight: 300;
+  font-size: clamp(34px, 4.6vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.gl-hero__inline {
+  display: inline-block;
+  width: 2.2em;
+  height: 0.9em;
+  overflow: hidden;
+  border-radius: 999px;
+  vertical-align: -0.08em;
+}
+
+.gl-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  gap: 24px;
+  margin: clamp(48px, 6vw, 96px) 0 0;
+}
+
+.gl-hero__facts div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--fg);
+}
+
+.gl-hero__facts dt {
+  color: var(--muted);
+}
+
+.gl-hero__facts dd {
+  margin: 6px 0 0;
+  font-family: var(--sans);
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* Работы */
+
+.gl-works {
+  padding-block: clamp(64px, 8vw, 128px);
+  border-top: 1px solid var(--line);
+}
+
+.gl-works__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.gl-toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.gl-toggle button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.gl-toggle button[aria-pressed='true'] {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.gl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 40px;
+}
+
+.gl-tab {
+  font-size: clamp(18px, 1.6vw, 24px);
+  color: var(--muted);
+}
+
+.gl-tab sup {
+  margin-left: 4px;
+  font-size: 10px;
+}
+
+.gl-tab:hover,
+.gl-tab[aria-selected='true'] {
+  color: var(--fg);
+}
+
+.gl-tab[aria-selected='true'] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.gl-intro {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 640px);
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.gl-intro__text {
+  color: #444;
+}
+
+.gl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px) clamp(12px, 1.4vw, 20px);
+  margin-top: 48px;
+  animation: shared-fade 300ms ease-out;
+}
+
+.gl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  cursor: zoom-in;
+  transition: opacity 300ms ease;
+}
+
+/* При наведении на одну работу остальные приглушаются */
+.gl-grid:hover .gl-card:not(:hover) {
+  opacity: 0.35;
+}
+
+.gl-card__img {
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.gl-card__label {
+  display: flex;
+  gap: 12px;
+}
+
+.gl-card__label span {
+  color: var(--muted);
+}
+
+/* Указатель работ: превью следует за курсором */
+
+.gl-list {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--fg);
+  animation: shared-fade 300ms ease-out;
+}
+
+.gl-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.gl-row {
+  display: grid;
+  grid-template-columns: 64px 0 minmax(0, 1fr) minmax(0, 220px) 32px;
+  gap: 16px;
+  align-items: baseline;
+  width: 100%;
+  padding-block: 18px;
+  text-align: left;
+}
+
+.gl-row__thumb {
+  display: none;
+}
+
+.gl-row__title {
+  font-size: clamp(22px, 2.4vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  transition: transform 300ms ease;
+}
+
+.gl-row__meta {
+  color: var(--muted);
+}
+
+.gl-row__arrow {
+  text-align: right;
+  opacity: 0;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.gl-row:hover .gl-row__title {
+  transform: translateX(12px);
+}
+
+.gl-row:hover .gl-row__arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.gl-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  width: 220px;
+  aspect-ratio: 1;
+  pointer-events: none;
+  transition: transform 120ms ease-out;
+}
+
+/* Выставка */
+
+.gl-event {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 4vw, 80px);
+  align-items: end;
+  padding-block: clamp(64px, 8vw, 128px);
+  border-top: 1px solid var(--line);
+}
+
+.gl-event__photo {
+  aspect-ratio: 3 / 2;
+  height: auto;
+}
+
+.gl-event__card .gl-h2 {
+  margin-top: 16px;
+}
+
+.gl-table {
+  margin: 32px 0 0;
+  border-top: 1px solid var(--fg);
+}
+
+.gl-table div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gl-table dt {
+  color: var(--muted);
+}
+
+.gl-table dd {
+  margin: 0;
+}
+
+.gl-event__text {
+  margin-top: 24px;
+  color: #444;
+}
+
+/* Продуктовый дизайнер */
+
+.gl-also {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 280px);
+  gap: clamp(24px, 3vw, 56px);
+  align-items: start;
+  padding-block: clamp(48px, 6vw, 96px);
+  border-top: 1px solid var(--line);
+}
+
+.gl-also__text {
+  max-width: 32em;
+  margin-top: 16px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 300;
+}
+
+.gl-also__photo {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+
+/* Новые картины */
+
+.gl-new {
+  padding-block: clamp(64px, 8vw, 128px);
+  border-top: 1px solid var(--line);
+}
+
+.gl-new__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: 40px;
+}
+
+.gl-new__img {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  filter: grayscale(1);
+  transition: filter 300ms ease-out;
+}
+
+.gl-new__item:hover .gl-new__img {
+  filter: none;
+}
+
+.gl-new__item figcaption {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.gl-new__item figcaption span {
+  color: var(--muted);
+}
+
+@media (hover: none) {
+  .gl-new__img {
+    filter: none;
+  }
+}
+
+/* Подвал */
+
+.gl-footer {
+  padding-block: clamp(64px, 8vw, 128px) 96px;
+  border-top: 1px solid var(--fg);
+}
+
+.gl-footer__title {
+  font-weight: 300;
+  font-size: clamp(56px, 11vw, 200px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.gl-footer__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gl-footer__links a {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-top: 1px solid var(--fg);
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+
+.gl-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 64px;
+  color: var(--muted);
+}
+
+/* Просмотр на весь экран */
+
+.gl-lightbox .lightbox__caption {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+/* Планшет и телефон */
+
+@media (max-width: 1000px) {
+  .gl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gl-event {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gl-also {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  }
+
+  .gl-also > .gl-label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .gl-top__nav {
+    gap: 14px;
+    font-size: 11px;
+  }
+
+  .gl-hero__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gl-hero__facts dd {
+    font-size: 24px;
+  }
+
+  .gl-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .gl-tab {
+    flex: none;
+  }
+
+  .gl-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .gl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gl-row {
+    grid-template-columns: 28px 56px minmax(0, 1fr) 20px;
+    align-items: center;
+    padding-block: 12px;
+  }
+
+  .gl-row__thumb {
+    display: block;
+    width: 56px;
+    height: 56px;
+  }
+
+  .gl-row__meta {
+    display: none;
+  }
+
+  .gl-row__arrow {
+    opacity: 1;
+  }
+
+  .gl-preview {
+    display: none;
+  }
+
+  .gl-also {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gl-new__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gl-footer__links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
